@@ -1,0 +1,152 @@
+:root {
+  --bg: #f2f0ea;
+  --panel: #fffaf2;
+  --line: #d4c9b5;
+  --text: #2a251d;
+  --muted: #7d6f5a;
+  --accent: #c45f2d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 15% 15%, #fff5e6 0%, var(--bg) 50%, #e7e0d4 100%);
+  height: 100vh;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr 360px;
+  height: 100vh;
+}
+
+.sidebar-left,
+.sidebar-right {
+  border-right: 1px solid var(--line);
+  background: linear-gradient(180deg, #fffefb 0%, #f8f3ea 100%);
+  padding: 14px;
+  overflow: auto;
+}
+
+.sidebar-right {
+  border-right: none;
+  border-left: 1px solid var(--line);
+}
+
+.block {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.graph-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.toolbar {
+  height: 48px;
+  border-bottom: 1px solid var(--line);
+  background: #f7efe3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #95846b;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  margin-top: 6px;
+  background: #fff;
+}
+
+.canvas-wrap {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+#graphCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.branch-list,
+.results {
+  margin-top: 8px;
+  max-height: 320px;
+  overflow: auto;
+  display: grid;
+  gap: 6px;
+}
+
+.branch-item,
+.result-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  background: var(--panel);
+}
+
+.commit-details {
+  white-space: pre-wrap;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(42, 37, 29, 0.92);
+  color: white;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transform: translate(10px, 10px);
+  display: none;
+  max-width: 320px;
+}
+
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: 1fr 40%;
+  }
+
+  .sidebar-right {
+    grid-column: 1 / span 2;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}

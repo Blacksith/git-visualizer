@@ -1,0 +1,30 @@
+{
+  "name": "git-visualizer",
+  "version": "0.1.0",
+  "description": "Local Git commit DAG visualizer with CLI and web UI",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "gitviz": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && mkdir -p dist/ui && cp -R src/ui/. dist/ui/",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.13.10",
+    "supertest": "^7.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gitviz</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar-left">
+        <h1>gitviz</h1>
+        <div class="meta" id="meta"></div>
+
+        <div class="block">
+          <label for="search">Search</label>
+          <input id="search" placeholder="hash / message / author" />
+          <div id="searchResults" class="results"></div>
+        </div>
+
+        <div class="block">
+          <div class="row-between">
+            <span>Branches</span>
+            <button id="reloadBranches">Reload</button>
+          </div>
+          <input id="branchFilter" placeholder="filter branch" />
+          <div id="branchList" class="branch-list"></div>
+        </div>
+      </aside>
+
+      <main class="graph-main">
+        <div class="toolbar">
+          <button id="loadMore">Load More</button>
+          <span id="countInfo"></span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="graphCanvas"></canvas>
+          <div id="tooltip" class="tooltip"></div>
+        </div>
+      </main>
+
+      <aside class="sidebar-right">
+        <h2>Commit Details</h2>
+        <div id="commitDetails" class="commit-details">Select a commit</div>
+      </aside>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
